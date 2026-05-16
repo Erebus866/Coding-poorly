@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Invaders 3D</title>
+    <meta name="description" content="A 3D reimagining of the classic Space Invaders arcade game with full rotational freedom">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <h1 class="loader-title">SPACE INVADERS</h1>
+            <div class="loader-subtitle">3D</div>
+            <div class="loader-bar-container">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+            <p class="loader-text">Initializing warp drive...</p>
+        </div>
+    </div>
+
+    <div id="start-screen" style="display:none;">
+        <div class="start-content">
+            <h1 class="game-title">SPACE<br>INVADERS</h1>
+            <div class="title-3d">3D</div>
+            <div class="controls-info">
+                <div class="control-group">
+                    <span class="key">MOUSE</span>
+                    <span class="control-label">Aim</span>
+                </div>
+                <div class="control-group">
+                    <span class="key">Q</span><span class="key">E</span>
+                    <span class="control-label">Roll</span>
+                </div>
+                <div class="control-group">
+                    <span class="key">CLICK</span> / <span class="key">SPACE</span>
+                    <span class="control-label">Fire</span>
+                </div>
+            </div>
+            <button id="start-btn" class="start-button">LAUNCH</button>
+        </div>
+    </div>
+
+    <div id="game-over-screen" style="display:none;">
+        <div class="game-over-content">
+            <h1 class="game-over-title">MISSION FAILED</h1>
+            <p class="final-score">SCORE: <span id="final-score-value">0</span></p>
+            <p class="final-wave">WAVE: <span id="final-wave-value">1</span></p>
+            <button id="restart-btn" class="start-button">RETRY</button>
+        </div>
+    </div>
+
+    <div id="hud" style="display:none;">
+        <div class="hud-top">
+            <div class="hud-score">
+                <span class="hud-label">SCORE</span>
+                <span class="hud-value" id="hud-score">0</span>
+            </div>
+            <div class="hud-wave">
+                <span class="hud-label">WAVE</span>
+                <span class="hud-value" id="hud-wave">1</span>
+            </div>
+            <div class="hud-lives">
+                <span class="hud-label">HULL</span>
+                <div class="lives-bar-container">
+                    <div class="lives-bar" id="lives-bar"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hud-bottom">
+            <div class="crosshair">
+                <div class="crosshair-ring"></div>
+                <div class="crosshair-dot"></div>
+                <div class="crosshair-line ch-top"></div>
+                <div class="crosshair-line ch-bottom"></div>
+                <div class="crosshair-line ch-left"></div>
+                <div class="crosshair-line ch-right"></div>
+            </div>
+        </div>
+        <div class="hud-compass">
+            <canvas id="compass-canvas" width="120" height="120"></canvas>
+        </div>
+        <div class="hud-warning" id="hud-warning" style="display:none;">
+            ⚠ INCOMING FIRE ⚠
+        </div>
+        <div class="wave-announce" id="wave-announce" style="display:none;">
+            <span class="wave-text">WAVE <span id="wave-num">1</span></span>
+        </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
